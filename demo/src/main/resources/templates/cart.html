@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Giỏ hàng</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+        }
+
+        h2 {
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .total {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 20px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            background: #28a745;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .btn-danger {
+            background: red;
+        }
+
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🛒 Giỏ hàng của bạn</h2>
+
+    <table>
+        <tr>
+            <th>Ảnh</th>
+            <th>Tên</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Tổng</th>
+        </tr>
+
+        <tr th:each="item : ${cart}">
+            <td>
+                <img th:src="${item.product.image}">
+            </td>
+
+            <td th:text="${item.product.name}"></td>
+
+            <td th:text="${item.product.price} + ' VND'"></td>
+
+            <td th:text="${item.quantity}"></td>
+
+            <td th:text="${item.product.price * item.quantity} + ' VND'"></td>
+        </tr>
+    </table>
+
+    <div class="total">
+        <strong>Tổng tiền: </strong>
+        <span th:text="${total} + ' VND'"></span>
+    </div>
+
+    <div class="actions">
+        <a href="/products" class="btn">⬅ Tiếp tục mua</a>
+        <a href="/checkout" class="btn">Thanh toán</a>
+    </div>
+
+</div>
+
+</body>
+</html>
